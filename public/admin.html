@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>管理后台</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="login-card" id="loginView">
+      <div>
+        <p class="eyebrow">Admin</p>
+        <h1>管理后台</h1>
+        <p class="muted">内容管理和访问统计仅管理员可见。</p>
+      </div>
+      <form id="loginForm" class="form">
+        <label>
+          账号
+          <input name="username" autocomplete="username" required value="admin" />
+        </label>
+        <label>
+          密码
+          <input name="password" type="password" autocomplete="current-password" required placeholder="默认 admin123" />
+        </label>
+        <button class="primary-btn" type="submit">登录</button>
+      </form>
+      <p class="hint">上线前请通过环境变量修改默认账号密码。</p>
+    </section>
+
+    <section class="dashboard hidden" id="dashboardView">
+      <header class="dashboard-head">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1>内容与数据</h1>
+          <p class="muted">保存后前台会立即读取新内容，不需要重新部署。</p>
+        </div>
+        <button class="ghost-btn" type="button" id="logoutBtn">退出</button>
+      </header>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>访问统计</h2>
+          <button class="ghost-btn" type="button" id="refreshStatsBtn">刷新</button>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span>今日访问</span>
+            <strong id="todayVisits">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>累计访问</span>
+            <strong id="totalVisits">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>联系方式点击</span>
+            <strong id="contactClicks">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>微信号复制</span>
+            <strong id="wechatCopyClicks">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>二维码管理访问</span>
+            <strong id="qrPageViews">0</strong>
+          </article>
+        </div>
+        <div class="chart" id="trendChart"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div>
+            <h2>二维码管理</h2>
+            <p class="muted">二维码指向正式前台网址，用于宣传单长期打印。</p>
+          </div>
+          <button class="ghost-btn" type="button" id="loadQrBtn">生成二维码</button>
+        </div>
+        <div class="qr-admin-layout">
+          <div class="qr-preview" id="qrPreview">请先填写正式前台网址并生成二维码</div>
+          <div>
+            <dl class="admin-info">
+              <div><dt>正式前台网址</dt><dd id="publicUrlText">未配置</dd></div>
+              <div><dt>后台地址</dt><dd id="adminUrlText">/admin</dd></div>
+            </dl>
+            <p class="warning">此二维码用于宣传单长期使用。正式印刷前请确认网址不是 localhost，并尽量使用 HTTPS 域名。</p>
+            <a class="primary-btn" id="downloadQrLink" href="#" download="campus-cleaning-qrcode.png">下载高清二维码</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div>
+            <h2>微信二维码上传</h2>
+            <p class="muted">上传后会保存到本项目，并自动写入联系方式模块的二维码图片路径。</p>
+          </div>
+        </div>
+        <input id="wechatQrFile" type="file" accept="image/png,image/jpeg,image/webp" />
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div>
+            <h2>页面内容配置</h2>
+            <p class="muted">学校名称、正式网址、文字、图片、价格、联系方式和模块开关都在这里改。</p>
+          </div>
+          <button class="ghost-btn" type="button" id="formatBtn">格式化</button>
+        </div>
+        <textarea id="siteEditor" spellcheck="false"></textarea>
+        <div class="action-row">
+          <button class="primary-btn" type="button" id="saveSiteBtn">保存内容</button>
+          <a class="ghost-link" href="/" target="_blank" rel="noopener">打开前台</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>

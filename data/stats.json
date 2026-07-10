@@ -1,0 +1,20 @@
+{
+  "totalVisits": 32,
+  "contactClicks": 5,
+  "wechatCopyClicks": 1,
+  "qrPageViews": 6,
+  "daily": {
+    "2026-07-09": {
+      "visits": 19,
+      "contactClicks": 3,
+      "wechatCopyClicks": 0,
+      "qrPageViews": 3
+    },
+    "2026-07-10": {
+      "visits": 13,
+      "contactClicks": 2,
+      "wechatCopyClicks": 1,
+      "qrPageViews": 3
+    }
+  }
+}

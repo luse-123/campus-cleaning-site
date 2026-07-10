@@ -1,0 +1,13 @@
+{
+  "name": "campus-cleaning-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight WeChat-friendly campus cleaning landing site with admin CMS and visit analytics.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

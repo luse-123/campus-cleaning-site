@@ -1,0 +1,140 @@
+{
+  "deploy": {
+    "publicUrl": "https://campus-cleaning-site.onrender.com/",
+    "adminPath": "/admin",
+    "notice": "此正式网址用于宣传单二维码长期使用，请勿随意更换。正式上线后请替换为自己的 HTTPS 域名。"
+  },
+  "brand": {
+    "schoolName": "黄河交通学院",
+    "siteName": "校园宿舍保洁",
+    "logoText": "净",
+    "title": "黄河交通学院宿舍上门保洁",
+    "subtitle": "本校学生团队，面向校内学生提供宿舍清洁服务",
+    "intro": "先了解服务区域和参考起步价，具体情况可添加微信沟通确认。",
+    "trustTags": [
+      "校园服务",
+      "微信咨询",
+      "参考起步价",
+      "宿舍清洁"
+    ],
+    "primaryButton": "查看服务区域",
+    "secondaryButton": "查看联系方式"
+  },
+  "modules": [
+    {
+      "id": "serviceAreas",
+      "type": "cards",
+      "enabled": true,
+      "title": "服务区域",
+      "subtitle": "主要围绕宿舍真实生活区域，按实际情况沟通确认。",
+      "items": [
+        {
+          "title": "宿舍主生活区域",
+          "desc": "适合宿舍内看得到、常生活的公共区域清洁。",
+          "tags": [
+            "地面",
+            "床下可见区域",
+            "门窗",
+            "玻璃"
+          ]
+        },
+        {
+          "title": "卫生间 / 洗手池湿区",
+          "desc": "适合独立卫浴、洗手池和水渍污垢较明显的区域。",
+          "tags": [
+            "厕所",
+            "洗手池",
+            "水龙头",
+            "镜面",
+            "地面",
+            "水渍",
+            "异味明显区域"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "type": "prices",
+      "enabled": true,
+      "title": "参考起步价",
+      "subtitle": "只展示参考门槛，具体价格视宿舍情况和清洁范围沟通确定。",
+      "items": [
+        {
+          "title": "基础清洁",
+          "price": "60 元起",
+          "desc": "适合日常维护、地面和公共区域基础清洁。"
+        },
+        {
+          "title": "深度清洁",
+          "price": "90 元起",
+          "desc": "适合较久未整理或需要重点处理的区域。"
+        },
+        {
+          "title": "单项区域",
+          "price": "按区域沟通",
+          "desc": "适合只清洁卫生间、洗手池或其他单一区域。"
+        }
+      ]
+    },
+    {
+      "id": "professional",
+      "type": "list",
+      "enabled": true,
+      "title": "服务专业性",
+      "subtitle": "不做复杂承诺，把服务前沟通和分区处理做好。",
+      "items": [
+        "服务前先沟通宿舍情况和清洁范围",
+        "按生活区、湿区等区域分开处理",
+        "清洁工具提前准备，减少临时折腾",
+        "完成后现场确认，问题及时沟通",
+        "本校学生团队，校内响应和沟通更直接"
+      ]
+    },
+    {
+      "id": "services",
+      "type": "cards",
+      "enabled": true,
+      "title": "服务项目",
+      "subtitle": "项目可以按后续运营情况继续增加、删除或调整。",
+      "items": [
+        {
+          "title": "基础维护",
+          "desc": "适合想让宿舍快速清爽起来的情况。",
+          "tags": [
+            "清扫",
+            "拖洗",
+            "基础擦拭"
+          ]
+        },
+        {
+          "title": "重点处理",
+          "desc": "适合湿区、污渍或局部卫生死角。",
+          "tags": [
+            "湿区",
+            "水渍",
+            "局部加强"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "enabled": true,
+      "title": "联系方式",
+      "subtitle": "想了解具体价格，可以添加微信咨询。",
+      "wechatId": "ly19261634490",
+      "qrImage": "/uploads/wechat-qr-1783669502516.jpg",
+      "contactText": "添加微信了解",
+      "serviceRange": "黄河交通学院校内宿舍区",
+      "availableTime": "每天",
+      "guide": "咨询时可说明宿舍楼、想清洁区域和大致时间。"
+    }
+  ],
+  "footer": {
+    "text": "面向黄河交通学院学生的校园宿舍清洁服务。",
+    "disclaimer": "非学校官方项目，仅为校园创业服务说明。",
+    "copyright": "校园宿舍保洁团队"
+  }
+}
