@@ -231,6 +231,17 @@ async function saveWechatQr(payload) {
   return `/uploads/${fileName}`;
 }
 
+async function saveNamedImage(payload, prefix) {
+  const match = String(payload.dataUrl || "").match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,(.+)$/);
+  if (!match) throw new Error("请上传 png、jpg 或 webp 图片");
+  const ext = match[1].includes("png") ? "png" : match[1].includes("webp") ? "webp" : "jpg";
+  fs.mkdirSync(uploadDir, { recursive: true });
+  const fileName = `${prefix}-${Date.now()}.${ext}`;
+  const filePath = path.join(uploadDir, fileName);
+  fs.writeFileSync(filePath, Buffer.from(match[2], "base64"));
+  return `/uploads/${fileName}`;
+}
+
 async function handleApi(req, res, pathname) {
   if (req.method === "GET" && pathname === "/api/site") {
     return sendJson(res, 200, readJson(siteFile, {}));
@@ -290,6 +301,20 @@ async function handleApi(req, res, pathname) {
     if (!requireAdmin(req, res)) return;
     const payload = JSON.parse(await readBody(req) || "{}");
     const url = await saveWechatQr(payload);
+    return sendJson(res, 200, { ok: true, url });
+  }
+
+  if (req.method === "POST" && pathname === "/api/admin/upload/compare-before") {
+    if (!requireAdmin(req, res)) return;
+    const payload = JSON.parse(await readBody(req) || "{}");
+    const url = await saveNamedImage(payload, "compare-before");
+    return sendJson(res, 200, { ok: true, url });
+  }
+
+  if (req.method === "POST" && pathname === "/api/admin/upload/compare-after") {
+    if (!requireAdmin(req, res)) return;
+    const payload = JSON.parse(await readBody(req) || "{}");
+    const url = await saveNamedImage(payload, "compare-after");
     return sendJson(res, 200, { ok: true, url });
   }
 

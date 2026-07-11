@@ -114,14 +114,17 @@ async function login(event) {
   }
 }
 
-async function saveSite() {
+async function saveSite(site = getEditorSite()) {
+  await api("/api/admin/site", {
+    method: "PUT",
+    body: JSON.stringify(site)
+  });
+  setEditorSite(site);
+}
+
+async function saveSiteFromButton() {
   try {
-    const payload = getEditorSite();
-    await api("/api/admin/site", {
-      method: "PUT",
-      body: JSON.stringify(payload)
-    });
-    setEditorSite(payload);
+    await saveSite();
     showToast("内容已保存");
   } catch (error) {
     showToast(error.message.includes("JSON") ? "JSON 格式有误" : error.message);
@@ -135,28 +138,60 @@ function updateContactQrPath(site, url) {
   return site;
 }
 
+function updateComparisonImage(site, key, url) {
+  const comparison = (site.modules || []).find((module) => module.type === "comparison");
+  if (!comparison) throw new Error("未找到清洁前后对比模块");
+  comparison[key] = url;
+  return site;
+}
+
+async function uploadImage(file, endpoint) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const result = await api(endpoint, {
+          method: "POST",
+          body: JSON.stringify({ dataUrl: reader.result })
+        });
+        resolve(result.url);
+      } catch (error) {
+        reject(error);
+      }
+    };
+    reader.onerror = () => reject(new Error("图片读取失败"));
+    reader.readAsDataURL(file);
+  });
+}
+
 async function uploadWechatQr(event) {
   const file = event.target.files?.[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async () => {
-    try {
-      const result = await api("/api/admin/upload/wechat-qr", {
-        method: "POST",
-        body: JSON.stringify({ dataUrl: reader.result })
-      });
-      const site = updateContactQrPath(getEditorSite(), result.url);
-      await api("/api/admin/site", {
-        method: "PUT",
-        body: JSON.stringify(site)
-      });
-      setEditorSite(site);
-      showToast("微信二维码已上传并保存");
-    } catch (error) {
-      showToast(error.message);
-    }
-  };
-  reader.readAsDataURL(file);
+  try {
+    const url = await uploadImage(file, "/api/admin/upload/wechat-qr");
+    const site = updateContactQrPath(getEditorSite(), url);
+    await saveSite(site);
+    showToast("微信二维码已上传并保存");
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    event.target.value = "";
+  }
+}
+
+async function uploadCompareImage(event, key, endpoint, label) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    const url = await uploadImage(file, endpoint);
+    const site = updateComparisonImage(getEditorSite(), key, url);
+    await saveSite(site);
+    showToast(`${label}已上传并保存`);
+  } catch (error) {
+    showToast(error.message);
+  } finally {
+    event.target.value = "";
+  }
 }
 
 async function logout() {
@@ -167,10 +202,12 @@ async function logout() {
 
 async function init() {
   $("#loginForm").addEventListener("submit", login);
-  $("#saveSiteBtn").addEventListener("click", saveSite);
+  $("#saveSiteBtn").addEventListener("click", saveSiteFromButton);
   $("#refreshStatsBtn").addEventListener("click", () => loadStats().then(() => showToast("统计已刷新")));
   $("#loadQrBtn").addEventListener("click", loadQrCode);
   $("#wechatQrFile").addEventListener("change", uploadWechatQr);
+  $("#beforeImageFile").addEventListener("change", (event) => uploadCompareImage(event, "beforeImage", "/api/admin/upload/compare-before", "清洁前图片"));
+  $("#afterImageFile").addEventListener("change", (event) => uploadCompareImage(event, "afterImage", "/api/admin/upload/compare-after", "清洁后图片"));
   $("#formatBtn").addEventListener("click", () => {
     try {
       setEditorSite(getEditorSite());

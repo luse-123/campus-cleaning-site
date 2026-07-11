@@ -21,11 +21,11 @@
         </label>
         <label>
           密码
-          <input name="password" type="password" autocomplete="current-password" required placeholder="默认 admin123" />
+          <input name="password" type="password" autocomplete="current-password" required placeholder="请输入后台密码" />
         </label>
         <button class="primary-btn" type="submit">登录</button>
       </form>
-      <p class="hint">上线前请通过环境变量修改默认账号密码。</p>
+      <p class="hint">上线后请通过 Render 环境变量保存后台账号和密码。</p>
     </section>
 
     <section class="dashboard hidden" id="dashboardView">
@@ -33,7 +33,7 @@
         <div>
           <p class="eyebrow">Dashboard</p>
           <h1>内容与数据</h1>
-          <p class="muted">保存后前台会立即读取新内容，不需要重新部署。</p>
+          <p class="muted">保存后前台会读取新内容。学生端不会显示后台入口和访问数据。</p>
         </div>
         <button class="ghost-btn" type="button" id="logoutBtn">退出</button>
       </header>
@@ -44,26 +44,11 @@
           <button class="ghost-btn" type="button" id="refreshStatsBtn">刷新</button>
         </div>
         <div class="stat-grid">
-          <article class="stat-card">
-            <span>今日访问</span>
-            <strong id="todayVisits">0</strong>
-          </article>
-          <article class="stat-card">
-            <span>累计访问</span>
-            <strong id="totalVisits">0</strong>
-          </article>
-          <article class="stat-card">
-            <span>联系方式点击</span>
-            <strong id="contactClicks">0</strong>
-          </article>
-          <article class="stat-card">
-            <span>微信号复制</span>
-            <strong id="wechatCopyClicks">0</strong>
-          </article>
-          <article class="stat-card">
-            <span>二维码管理访问</span>
-            <strong id="qrPageViews">0</strong>
-          </article>
+          <article class="stat-card"><span>今日访问</span><strong id="todayVisits">0</strong></article>
+          <article class="stat-card"><span>累计访问</span><strong id="totalVisits">0</strong></article>
+          <article class="stat-card"><span>联系方式点击</span><strong id="contactClicks">0</strong></article>
+          <article class="stat-card"><span>微信号复制</span><strong id="wechatCopyClicks">0</strong></article>
+          <article class="stat-card"><span>二维码管理访问</span><strong id="qrPageViews">0</strong></article>
         </div>
         <div class="chart" id="trendChart"></div>
       </section>
@@ -83,7 +68,7 @@
               <div><dt>正式前台网址</dt><dd id="publicUrlText">未配置</dd></div>
               <div><dt>后台地址</dt><dd id="adminUrlText">/admin</dd></div>
             </dl>
-            <p class="warning">此二维码用于宣传单长期使用。正式印刷前请确认网址不是 localhost，并尽量使用 HTTPS 域名。</p>
+            <p class="warning">正式印刷前请确认网址不是 localhost，并使用 HTTPS 网址。</p>
             <a class="primary-btn" id="downloadQrLink" href="#" download="campus-cleaning-qrcode.png">下载高清二维码</a>
           </div>
         </div>
@@ -92,18 +77,31 @@
       <section class="panel">
         <div class="panel-title">
           <div>
-            <h2>微信二维码上传</h2>
-            <p class="muted">上传后会保存到本项目，并自动写入联系方式模块的二维码图片路径。</p>
+            <h2>图片上传</h2>
+            <p class="muted">微信二维码、清洁前图、清洁后图都可以在这里上传，上传后会自动写入下方配置。</p>
           </div>
         </div>
-        <input id="wechatQrFile" type="file" accept="image/png,image/jpeg,image/webp" />
+        <div class="upload-grid">
+          <label>
+            微信二维码
+            <input id="wechatQrFile" type="file" accept="image/png,image/jpeg,image/webp" />
+          </label>
+          <label>
+            清洁前图片
+            <input id="beforeImageFile" type="file" accept="image/png,image/jpeg,image/webp" />
+          </label>
+          <label>
+            清洁后图片
+            <input id="afterImageFile" type="file" accept="image/png,image/jpeg,image/webp" />
+          </label>
+        </div>
       </section>
 
       <section class="panel">
         <div class="panel-title">
           <div>
             <h2>页面内容配置</h2>
-            <p class="muted">学校名称、正式网址、文字、图片、价格、联系方式和模块开关都在这里改。</p>
+            <p class="muted">学校名称、标题、图片、价格、联系方式、模块开关、排序都可以在这里修改。</p>
           </div>
           <button class="ghost-btn" type="button" id="formatBtn">格式化</button>
         </div>

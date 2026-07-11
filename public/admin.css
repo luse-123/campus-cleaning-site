@@ -223,6 +223,18 @@ textarea:focus {
   gap: 16px;
 }
 
+.upload-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.upload-grid label {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: #fbfdfc;
+}
+
 .qr-preview {
   min-height: 220px;
   border: 1px dashed #b7cbc4;
@@ -337,5 +349,9 @@ textarea:focus {
   .qr-admin-layout {
     grid-template-columns: 300px 1fr;
     align-items: center;
+  }
+
+  .upload-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
